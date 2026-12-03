@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /account
+Disallow: /quote/
+
+Sitemap: https://sunleaffood.com/sitemap.xml

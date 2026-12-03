@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FBF6E9;
+    color: #2B2A25;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FBF6E9;
+    color: #2B2A25;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1F6B34;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle sun-glow & horizon curve helpers */
+.sun-glow {
+  background: radial-gradient(circle at 50% 45%, rgba(246, 201, 69, 0.36) 0%, rgba(246, 201, 69, 0.12) 40%, rgba(251, 246, 233, 0) 72%);
+}
+
+.sun-rays-bg {
+  background-color: #0F4A2A;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(246, 201, 69, 0.20) 0%, rgba(15, 74, 42, 0) 62%),
+    repeating-conic-gradient(from -90deg at 50% -10%, rgba(246, 201, 69, 0.06) 0deg 8deg, transparent 8deg 20deg);
+}
+
+.glass-card {
+  background: rgba(251, 246, 233, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(43, 42, 37, 0.08);
+}
+
+/* Gentle floating loop respecting reduced motion */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-gentle {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
