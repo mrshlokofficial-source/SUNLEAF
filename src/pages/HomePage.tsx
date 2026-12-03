@@ -62,13 +62,13 @@ export function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Sunleaf Spices — SUNLEAFFOOD INDUSTRIES | Be Delicious Every Moment</title>
+        <title>SUNLEAF FOOD INDUSTRIES | Be Delicious Every Moment</title>
         <meta
           name="description"
           content="SUNLEAFFOOD INDUSTRIES (Sunleaf Spices), Ahmedabad manufacturer of single-origin spices, spray-dried fruit & vegetable powders, jams, honey, edible oils, roasted makhana, and tea/coffee. Direct retail & B2B bulk export."
         />
         <link rel="canonical" href={settings.site_url} />
-        <meta property="og:title" content="Sunleaf Spices — SUNLEAFFOOD INDUSTRIES" />
+        <meta property="og:title" content="SUNLEAF FOOD INDUSTRIES" />
         <meta
           property="og:description"
           content="Retail packs & B2B bulk/export food ingredients from Ahmedabad, Gujarat."
