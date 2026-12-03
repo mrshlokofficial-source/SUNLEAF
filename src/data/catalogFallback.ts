@@ -104,6 +104,10 @@ const MULTI_ANGLE_SLUGS = new Set([
   'sunleaf-gold-instant-coffee',
 ]);
 
+function withBaseUrl(url: string | null): string | null {
+  return url ? `${import.meta.env.BASE_URL}${url.replace(/^\/+/, '')}` : null;
+}
+
 export const FALLBACK_PRODUCTS: Product[] = MANIFEST_ITEMS.map((item, idx) => {
   const cat = CATEGORIES.find((c) => c.slug === item.category_slug) ?? CATEGORIES[0];
   const basePrice = defaultPriceByCategory(item.category_slug);
@@ -114,9 +118,9 @@ export const FALLBACK_PRODUCTS: Product[] = MANIFEST_ITEMS.map((item, idx) => {
     {
       id: `img-${item.sku.toLowerCase()}`,
       product_id: `prod-${item.sku.toLowerCase()}`,
-      studio_url: item.studio_image,
-      cutout_url: item.cutout_image,
-      thumb_url: item.thumb_image,
+      studio_url: withBaseUrl(item.studio_image),
+      cutout_url: withBaseUrl(item.cutout_image),
+      thumb_url: withBaseUrl(item.thumb_image),
       alt_text: item.alt_text,
       needs_reshoot: item.needs_reshoot,
       is_primary: true,
@@ -128,9 +132,9 @@ export const FALLBACK_PRODUCTS: Product[] = MANIFEST_ITEMS.map((item, idx) => {
       {
         id: `img-${item.sku.toLowerCase()}-side`,
         product_id: `prod-${item.sku.toLowerCase()}`,
-        studio_url: `/images/studio-webp/${item.slug}-side.webp`,
-        cutout_url: item.cutout_image,
-        thumb_url: `/images/thumbs/${item.slug}-side.webp`,
+        studio_url: withBaseUrl(`/images/studio-webp/${item.slug}-side.webp`),
+        cutout_url: withBaseUrl(item.cutout_image),
+        thumb_url: withBaseUrl(`/images/thumbs/${item.slug}-side.webp`),
         alt_text: `${item.name} 3/4 side gusset angle`,
         needs_reshoot: false,
         is_primary: false,
@@ -138,9 +142,9 @@ export const FALLBACK_PRODUCTS: Product[] = MANIFEST_ITEMS.map((item, idx) => {
       {
         id: `img-${item.sku.toLowerCase()}-back`,
         product_id: `prod-${item.sku.toLowerCase()}`,
-        studio_url: `/images/studio-webp/${item.slug}-back.webp`,
-        cutout_url: item.cutout_image,
-        thumb_url: `/images/thumbs/${item.slug}-back.webp`,
+        studio_url: withBaseUrl(`/images/studio-webp/${item.slug}-back.webp`),
+        cutout_url: withBaseUrl(item.cutout_image),
+        thumb_url: withBaseUrl(`/images/thumbs/${item.slug}-back.webp`),
         alt_text: `${item.name} back brewing guide view`,
         needs_reshoot: false,
         is_primary: false,

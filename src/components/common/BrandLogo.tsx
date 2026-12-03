@@ -11,7 +11,7 @@ export function BrandLogo({ compact = false, dark = false, size = 'sm' }: BrandL
   return (
     <span className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
       <img
-        src="/images/sunleaf-logo.png"
+        src={`${import.meta.env.BASE_URL}images/sunleaf-logo.png`}
         alt="SUNLEAF FOOD INDUSTRIES — Be Delicious Every Moment"
         width={512}
         height={512}
